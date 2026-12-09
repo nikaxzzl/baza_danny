@@ -1,0 +1,553 @@
+{
+  "student": "Кононова Ника",
+  "group": "Практикум",
+  "version": "JOIN 1.0",
+  "startedAt": "2026-12-01T18:33:52.9989186+03:00",
+  "updatedAt": "2026-12-01T19:19:30.9784487+03:00",
+  "tasks": {
+    "1.1": {
+      "code": "4",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+        "compiler": "",
+        "standard": "",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Количество строк",
+            "input": "",
+            "expected": "4",
+            "actual": "4",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 0,
+        "checkedAt": "2026-12-01T18:37:50.9977161+03:00"
+      },
+      "updatedAt": "2026-12-01T18:37:51.0057044+03:00"
+    },
+    "1.2": {
+      "code": "SELECT s.name AS student_name, g.title AS group_name\nFROM students AS s\nJOIN study_groups AS g ON s.group_id = g.id\nORDER BY s.id;",
+      "result": {
+        "status": "passed",
+        "message": "Все наборы данных пройдены.",
+        "codeHash": "a448c7d9b25c99872ecf347733ae3a7aeb9645100f9963b86eacf09805de2b6f",
+        "compiler": "PostgreSQL / PGlite",
+        "standard": "PostgreSQL",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Учебный набор",
+            "input": "Учебный набор",
+            "expected": "student_name | group_name\nАня | Роботы\nБорис | Роботы\nВера | Игры\nДаша | Дизайн\nСтрок: 4",
+            "actual": "student_name | group_name\nАня | Роботы\nБорис | Роботы\nВера | Игры\nДаша | Дизайн\nСтрок: 4",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 2,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Другие ключи, имена и связи",
+            "input": "Другие ключи, имена и связи",
+            "expected": "student_name | group_name\nИра | Арт\nМакс | Код\nИра | Код\nОлег | Арт\nЗоя | Ещё группа\nСтрок: 5",
+            "actual": "student_name | group_name\nИра | Арт\nМакс | Код\nИра | Код\nОлег | Арт\nЗоя | Ещё группа\nСтрок: 5",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 3,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Пустая группа и студенты без записей",
+            "input": "Пустая группа и студенты без записей",
+            "expected": "student_name | group_name\nСтрок: 0",
+            "actual": "student_name | group_name\nСтрок: 0",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1,
+            "message": "Таблица совпадает с ожидаемой."
+          }
+        ],
+        "durationMs": 3871,
+        "checkedAt": "2026-12-01T18:39:01.2605957+03:00"
+      },
+      "updatedAt": "2026-12-01T18:39:05.1320113+03:00"
+    },
+    "2.1": {
+      "code": "SELECT s.name AS student_name, e.course_id, e.status\nFROM students AS s\nJOIN enrollments AS e ON s.id = e.student_id\nORDER BY s.id, e.id;",
+      "result": {
+        "status": "passed",
+        "message": "Все наборы данных пройдены.",
+        "codeHash": "ebe8a773a14c46ff901b6869a94cd28a3e130aa235fc261462ed6d349b4d6570",
+        "compiler": "PostgreSQL / PGlite",
+        "standard": "PostgreSQL",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Учебный набор",
+            "input": "Учебный набор",
+            "expected": "student_name | course_id | status\nАня | 101 | active\nАня | 102 | active\nБорис | 101 | paused\nВера | 102 | active\nДаша | 103 | active\nДаша | 101 | active\nСтрок: 6",
+            "actual": "student_name | course_id | status\nАня | 101 | active\nАня | 102 | active\nБорис | 101 | paused\nВера | 102 | active\nДаша | 103 | active\nДаша | 101 | active\nСтрок: 6",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 4,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Другие ключи, имена и связи",
+            "input": "Другие ключи, имена и связи",
+            "expected": "student_name | course_id | status\nИра | 301 | paused\nИра | 302 | active\nМакс | 301 | active\nМакс | 303 | active\nИра | 302 | paused\nОлег | 302 | active\nЯна | 304 | active\nЗоя | 303 | paused\nСтрок: 8",
+            "actual": "student_name | course_id | status\nИра | 301 | paused\nИра | 302 | active\nМакс | 301 | active\nМакс | 303 | active\nИра | 302 | paused\nОлег | 302 | active\nЯна | 304 | active\nЗоя | 303 | paused\nСтрок: 8",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 3,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Пустая группа и студенты без записей",
+            "input": "Пустая группа и студенты без записей",
+            "expected": "student_name | course_id | status\nСтрок: 0",
+            "actual": "student_name | course_id | status\nСтрок: 0",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1,
+            "message": "Таблица совпадает с ожидаемой."
+          }
+        ],
+        "durationMs": 3797,
+        "checkedAt": "2026-12-01T18:41:08.9455125+03:00"
+      },
+      "updatedAt": "2026-12-01T18:41:12.7435925+03:00"
+    },
+    "2.2": {
+      "code": "SELECT s.name AS student_name, c.title AS course_name\nFROM students AS s\nJOIN enrollments AS e ON s.id = e.student_id\nJOIN courses AS c ON e.course_id = c.id\nWHERE c.title = 'PostgreSQL' AND e.status = 'active'\n\nORDER BY s.id, e.id;",
+      "result": {
+        "status": "passed",
+        "message": "Все наборы данных пройдены.",
+        "codeHash": "dd3054568a3191df8a8048f2e4708901b04b3304452e3e934f6d27ae1f12eb61",
+        "compiler": "PostgreSQL / PGlite",
+        "standard": "PostgreSQL",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Учебный набор",
+            "input": "Учебный набор",
+            "expected": "student_name | course_name\nАня | PostgreSQL\nДаша | PostgreSQL\nСтрок: 2",
+            "actual": "student_name | course_name\nАня | PostgreSQL\nДаша | PostgreSQL\nСтрок: 2",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 4,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Другие ключи, имена и связи",
+            "input": "Другие ключи, имена и связи",
+            "expected": "student_name | course_name\nИра | PostgreSQL\nОлег | PostgreSQL\nСтрок: 2",
+            "actual": "student_name | course_name\nИра | PostgreSQL\nОлег | PostgreSQL\nСтрок: 2",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 3,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Пустая группа и студенты без записей",
+            "input": "Пустая группа и студенты без записей",
+            "expected": "student_name | course_name\nСтрок: 0",
+            "actual": "student_name | course_name\nСтрок: 0",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 2,
+            "message": "Таблица совпадает с ожидаемой."
+          }
+        ],
+        "durationMs": 3709,
+        "checkedAt": "2026-12-01T18:45:52.029996+03:00"
+      },
+      "updatedAt": "2026-12-01T18:45:55.7396045+03:00"
+    },
+    "3.1": {
+      "code": "SELECT s.id AS student_id, s.name AS student_name, g.title AS group_name\nFROM students AS s\nLEFT JOIN study_groups AS g ON s.group_id = g.id\nORDER BY s.id;",
+      "result": {
+        "status": "passed",
+        "message": "Все наборы данных пройдены.",
+        "codeHash": "2004bdcbb91bb7b86be2b7cedaa8c93e8d88e3cda8c0457ac8f61aa1007d1a4e",
+        "compiler": "PostgreSQL / PGlite",
+        "standard": "PostgreSQL",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Учебный набор",
+            "input": "Учебный набор",
+            "expected": "student_id | student_name | group_name\n10 | Аня | Роботы\n20 | Борис | Роботы\n30 | Вера | Игры\n40 | Глеб | NULL\n50 | Даша | Дизайн\n60 | Егор | NULL\nСтрок: 6",
+            "actual": "student_id | student_name | group_name\n10 | Аня | Роботы\n20 | Борис | Роботы\n30 | Вера | Игры\n40 | Глеб | NULL\n50 | Даша | Дизайн\n60 | Егор | NULL\nСтрок: 6",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 2,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Другие ключи, имена и связи",
+            "input": "Другие ключи, имена и связи",
+            "expected": "student_id | student_name | group_name\n70 | Ира | Арт\n80 | Макс | Код\n90 | Ира | Код\n100 | Нина | NULL\n110 | Олег | Арт\n120 | Яна | NULL\n130 | Зоя | Ещё группа\nСтрок: 7",
+            "actual": "student_id | student_name | group_name\n70 | Ира | Арт\n80 | Макс | Код\n90 | Ира | Код\n100 | Нина | NULL\n110 | Олег | Арт\n120 | Яна | NULL\n130 | Зоя | Ещё группа\nСтрок: 7",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 3,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Пустая группа и студенты без записей",
+            "input": "Пустая группа и студенты без записей",
+            "expected": "student_id | student_name | group_name\n91 | Лена | NULL\n92 | Лена | NULL\nСтрок: 2",
+            "actual": "student_id | student_name | group_name\n91 | Лена | NULL\n92 | Лена | NULL\nСтрок: 2",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1,
+            "message": "Таблица совпадает с ожидаемой."
+          }
+        ],
+        "durationMs": 3763,
+        "checkedAt": "2026-12-01T18:48:28.0032766+03:00"
+      },
+      "updatedAt": "2026-12-01T18:48:31.7676416+03:00"
+    },
+    "3.2": {
+      "code": "SELECT g.id AS group_id, g.title AS group_name\nFROM study_groups AS g\nLEFT JOIN students AS s ON g.id = s.group_id\nWHERE s.id IS NULL\nORDER BY g.id;",
+      "result": {
+        "status": "passed",
+        "message": "Все наборы данных пройдены.",
+        "codeHash": "504066494ae4eb549cf5d95cb8ad2c54a49423848408aa1121cdfb375e62c974",
+        "compiler": "PostgreSQL / PGlite",
+        "standard": "PostgreSQL",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Учебный набор",
+            "input": "Учебный набор",
+            "expected": "group_id | group_name\n4 | Медиа\nСтрок: 1",
+            "actual": "group_id | group_name\n4 | Медиа\nСтрок: 1",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 2,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Другие ключи, имена и связи",
+            "input": "Другие ключи, имена и связи",
+            "expected": "group_id | group_name\n33 | Пустая\nСтрок: 1",
+            "actual": "group_id | group_name\n33 | Пустая\nСтрок: 1",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 2,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Пустая группа и студенты без записей",
+            "input": "Пустая группа и студенты без записей",
+            "expected": "group_id | group_name\n90 | Пустая\nСтрок: 1",
+            "actual": "group_id | group_name\n90 | Пустая\nСтрок: 1",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1,
+            "message": "Таблица совпадает с ожидаемой."
+          }
+        ],
+        "durationMs": 3692,
+        "checkedAt": "2026-12-01T18:51:15.7954987+03:00"
+      },
+      "updatedAt": "2026-12-01T18:51:19.4875077+03:00"
+    },
+    "3.3": {
+      "code": "SELECT g.id AS group_id, g.title AS group_name, s.name AS student_name\nFROM students AS s\nRIGHT JOIN study_groups AS g ON s.group_id = g.id\nORDER BY g.id, s.id NULLS LAST;",
+      "result": {
+        "status": "passed",
+        "message": "Все наборы данных пройдены.",
+        "codeHash": "6fa296d232b02759db6b2ee6558c541655902ff648458129088a4a6d8873b49e",
+        "compiler": "PostgreSQL / PGlite",
+        "standard": "PostgreSQL",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Учебный набор",
+            "input": "Учебный набор",
+            "expected": "group_id | group_name | student_name\n1 | Роботы | Аня\n1 | Роботы | Борис\n2 | Игры | Вера\n3 | Дизайн | Даша\n4 | Медиа | NULL\nСтрок: 5",
+            "actual": "group_id | group_name | student_name\n1 | Роботы | Аня\n1 | Роботы | Борис\n2 | Игры | Вера\n3 | Дизайн | Даша\n4 | Медиа | NULL\nСтрок: 5",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 3,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Другие ключи, имена и связи",
+            "input": "Другие ключи, имена и связи",
+            "expected": "group_id | group_name | student_name\n11 | Код | Макс\n11 | Код | Ира\n22 | Арт | Ира\n22 | Арт | Олег\n33 | Пустая | NULL\n44 | Ещё группа | Зоя\nСтрок: 6",
+            "actual": "group_id | group_name | student_name\n11 | Код | Макс\n11 | Код | Ира\n22 | Арт | Ира\n22 | Арт | Олег\n33 | Пустая | NULL\n44 | Ещё группа | Зоя\nСтрок: 6",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 3,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Пустая группа и студенты без записей",
+            "input": "Пустая группа и студенты без записей",
+            "expected": "group_id | group_name | student_name\n90 | Пустая | NULL\nСтрок: 1",
+            "actual": "group_id | group_name | student_name\n90 | Пустая | NULL\nСтрок: 1",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 2,
+            "message": "Таблица совпадает с ожидаемой."
+          }
+        ],
+        "durationMs": 3687,
+        "checkedAt": "2026-12-01T18:52:20.0779508+03:00"
+      },
+      "updatedAt": "2026-12-01T18:52:23.7668974+03:00"
+    },
+    "4.1": {
+      "code": "SELECT g.id AS group_id, g.title AS group_name,\n       s.id AS student_id, s.name AS student_name\nFROM study_groups AS g\nFULL JOIN students AS s ON s.group_id = g.id\nORDER BY g.id NULLS LAST, s.id NULLS LAST;",
+      "result": {
+        "status": "passed",
+        "message": "Все наборы данных пройдены.",
+        "codeHash": "a35dbbe83ec497f5f7696964efa996a22a0b0c6000e5512a6c20c8c67d6ffefb",
+        "compiler": "PostgreSQL / PGlite",
+        "standard": "PostgreSQL",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Учебный набор",
+            "input": "Учебный набор",
+            "expected": "group_id | group_name | student_id | student_name\n1 | Роботы | 10 | Аня\n1 | Роботы | 20 | Борис\n2 | Игры | 30 | Вера\n3 | Дизайн | 50 | Даша\n4 | Медиа | NULL | NULL\nNULL | NULL | 40 | Глеб\nNULL | NULL | 60 | Егор\nСтрок: 7",
+            "actual": "group_id | group_name | student_id | student_name\n1 | Роботы | 10 | Аня\n1 | Роботы | 20 | Борис\n2 | Игры | 30 | Вера\n3 | Дизайн | 50 | Даша\n4 | Медиа | NULL | NULL\nNULL | NULL | 40 | Глеб\nNULL | NULL | 60 | Егор\nСтрок: 7",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 3,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Другие ключи, имена и связи",
+            "input": "Другие ключи, имена и связи",
+            "expected": "group_id | group_name | student_id | student_name\n11 | Код | 80 | Макс\n11 | Код | 90 | Ира\n22 | Арт | 70 | Ира\n22 | Арт | 110 | Олег\n33 | Пустая | NULL | NULL\n44 | Ещё группа | 130 | Зоя\nNULL | NULL | 100 | Нина\nNULL | NULL | 120 | Яна\nСтрок: 8",
+            "actual": "group_id | group_name | student_id | student_name\n11 | Код | 80 | Макс\n11 | Код | 90 | Ира\n22 | Арт | 70 | Ира\n22 | Арт | 110 | Олег\n33 | Пустая | NULL | NULL\n44 | Ещё группа | 130 | Зоя\nNULL | NULL | 100 | Нина\nNULL | NULL | 120 | Яна\nСтрок: 8",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 3,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Пустая группа и студенты без записей",
+            "input": "Пустая группа и студенты без записей",
+            "expected": "group_id | group_name | student_id | student_name\n90 | Пустая | NULL | NULL\nNULL | NULL | 91 | Лена\nNULL | NULL | 92 | Лена\nСтрок: 3",
+            "actual": "group_id | group_name | student_id | student_name\n90 | Пустая | NULL | NULL\nNULL | NULL | 91 | Лена\nNULL | NULL | 92 | Лена\nСтрок: 3",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1,
+            "message": "Таблица совпадает с ожидаемой."
+          }
+        ],
+        "durationMs": 3687,
+        "checkedAt": "2026-12-01T18:54:13.2506562+03:00"
+      },
+      "updatedAt": "2026-12-01T18:54:16.9389032+03:00"
+    },
+    "4.2": {
+      "code": "12",
+      "result": {
+        "status": "passed",
+        "message": "Все проверки пройдены.",
+        "codeHash": "6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918",
+        "compiler": "",
+        "standard": "",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Количество строк",
+            "input": "",
+            "expected": "12",
+            "actual": "12",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Проверка пройдена."
+          }
+        ],
+        "durationMs": 0,
+        "checkedAt": "2026-12-01T18:58:13.1407878+03:00"
+      },
+      "updatedAt": "2026-12-01T18:58:13.1741947+03:00"
+    },
+    "5.1": {
+      "code": "SELECT s.id AS student_id, s.name AS student_name, e.course_id\nFROM students AS s\nLEFT JOIN enrollments AS e ON s.id = e.student_id AND e.status = 'active'\nORDER BY s.id, e.course_id NULLS LAST;",
+      "result": {
+        "status": "passed",
+        "message": "Все наборы данных пройдены.",
+        "codeHash": "e5ee6d975c1d2cb58492be3f7905df1595ae9678a7a768c4d2492bafe39c3c9d",
+        "compiler": "PostgreSQL / PGlite",
+        "standard": "PostgreSQL",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Учебный набор",
+            "input": "Учебный набор",
+            "expected": "student_id | student_name | course_id\n10 | Аня | 101\n10 | Аня | 102\n20 | Борис | NULL\n30 | Вера | 102\n40 | Глеб | NULL\n50 | Даша | 101\n50 | Даша | 103\n60 | Егор | NULL\nСтрок: 8",
+            "actual": "student_id | student_name | course_id\n10 | Аня | 101\n10 | Аня | 102\n20 | Борис | NULL\n30 | Вера | 102\n40 | Глеб | NULL\n50 | Даша | 101\n50 | Даша | 103\n60 | Егор | NULL\nСтрок: 8",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 3,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Другие ключи, имена и связи",
+            "input": "Другие ключи, имена и связи",
+            "expected": "student_id | student_name | course_id\n70 | Ира | 302\n80 | Макс | 301\n80 | Макс | 303\n90 | Ира | NULL\n100 | Нина | NULL\n110 | Олег | 302\n120 | Яна | 304\n130 | Зоя | NULL\nСтрок: 8",
+            "actual": "student_id | student_name | course_id\n70 | Ира | 302\n80 | Макс | 301\n80 | Макс | 303\n90 | Ира | NULL\n100 | Нина | NULL\n110 | Олег | 302\n120 | Яна | 304\n130 | Зоя | NULL\nСтрок: 8",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 3,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Пустая группа и студенты без записей",
+            "input": "Пустая группа и студенты без записей",
+            "expected": "student_id | student_name | course_id\n91 | Лена | NULL\n92 | Лена | NULL\nСтрок: 2",
+            "actual": "student_id | student_name | course_id\n91 | Лена | NULL\n92 | Лена | NULL\nСтрок: 2",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 1,
+            "message": "Таблица совпадает с ожидаемой."
+          }
+        ],
+        "durationMs": 3902,
+        "checkedAt": "2026-12-01T19:00:23.0670673+03:00"
+      },
+      "updatedAt": "2026-12-01T19:00:26.9700769+03:00"
+    },
+    "5.2": {
+      "code": "SELECT s.id AS student_id, s.name AS student_name,\n       COUNT(e.id) AS active_count\nFROM students AS s\nLEFT JOIN enrollments AS e ON s.id = e.student_id AND e.status = 'active'\nGROUP BY s.id, s.name\nORDER BY s.id;",
+      "result": {
+        "status": "passed",
+        "message": "Все наборы данных пройдены.",
+        "codeHash": "47516d412e8d24d34dc97819bb5a22fc1e7ea6e516383463d83cae97a4352130",
+        "compiler": "PostgreSQL / PGlite",
+        "standard": "PostgreSQL",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Учебный набор",
+            "input": "Учебный набор",
+            "expected": "student_id | student_name | active_count\n10 | Аня | 2\n20 | Борис | 0\n30 | Вера | 1\n40 | Глеб | 0\n50 | Даша | 2\n60 | Егор | 0\nСтрок: 6",
+            "actual": "student_id | student_name | active_count\n10 | Аня | 2\n20 | Борис | 0\n30 | Вера | 1\n40 | Глеб | 0\n50 | Даша | 2\n60 | Егор | 0\nСтрок: 6",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 5,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Другие ключи, имена и связи",
+            "input": "Другие ключи, имена и связи",
+            "expected": "student_id | student_name | active_count\n70 | Ира | 1\n80 | Макс | 2\n90 | Ира | 0\n100 | Нина | 0\n110 | Олег | 1\n120 | Яна | 1\n130 | Зоя | 0\nСтрок: 7",
+            "actual": "student_id | student_name | active_count\n70 | Ира | 1\n80 | Макс | 2\n90 | Ира | 0\n100 | Нина | 0\n110 | Олег | 1\n120 | Яна | 1\n130 | Зоя | 0\nСтрок: 7",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 3,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Пустая группа и студенты без записей",
+            "input": "Пустая группа и студенты без записей",
+            "expected": "student_id | student_name | active_count\n91 | Лена | 0\n92 | Лена | 0\nСтрок: 2",
+            "actual": "student_id | student_name | active_count\n91 | Лена | 0\n92 | Лена | 0\nСтрок: 2",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 2,
+            "message": "Таблица совпадает с ожидаемой."
+          }
+        ],
+        "durationMs": 4041,
+        "checkedAt": "2026-12-01T19:05:36.95534+03:00"
+      },
+      "updatedAt": "2026-12-01T19:05:40.9975978+03:00"
+    },
+    "6.1": {
+      "code": "",
+      "answers": [
+        "В столбцах правой таблицы LEFT JOIN получает NULL, если не было совпадения. Найти такую строку можно найти с помощью условия  WHERE таблица_первая.id IS NULL",
+        "После соединения WHERE выполнятся, если у студента статус становится NULL, то  WHERE их сбрасывается. Условие должно находится в блоке  ON",
+        "Для того чтобы посчитать записи отдельно для каждого студента. COUNT(e.id) считает реальный курсы. Группировка используется, чтобы подсчет был каждому студенту, а не общим числом"
+      ],
+      "result": {
+        "status": "review",
+        "message": "Ответы сохранены для разбора с преподавателем. Автоматическая оценка содержания не выставляется.",
+        "codeHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler": "",
+        "standard": "",
+        "compilation": "",
+        "cases": [],
+        "durationMs": 0,
+        "checkedAt": "2026-12-01T19:19:30.9515625+03:00"
+      },
+      "updatedAt": "2026-12-01T19:19:30.9784487+03:00"
+    }
+  }
+}
