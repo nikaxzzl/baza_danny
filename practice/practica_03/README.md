@@ -109,4 +109,70 @@ order by p.product_id asc
 
 ---
 ## Блок 3. DCL — 25 баллов
+### 3.1. Роли и минимальные привилегии (10 б.)
+```sql
+create role p18_analyst nologin;
+create role p18_manager nologin;
 
+revoke all on schema p18_practice from public;
+revoke all on all tables in schema p18_practice from public;
+
+grant usage on schema p18_practice to p18_analyst, p18_manager;
+
+grant select on all tables in schema p18_practice to p18_analyst; 
+
+grant select on all tables in schema p18_practice to p18_manager; 
+grant insert, update on p18_practice.orders, p18_practice.order_items to p18_manager;
+```
+![](screen/10.png)
+
+### 3.2. Проверка прав доступа (8 б.)
+```sql
+begin;
+set local role p18_analyst;
+select * from p18_practice.orders;
+rollback;
+
+begin;
+set local role p18_analyst;
+update p18_practice.orders set status = 'paid' where order_id = 1001;
+rollback;
+
+begin;
+set local role p18_manager;
+update p18_practice.orders set status = 'paid' where order_id = 1001;
+rollback;
+
+begin; 
+set local role p18_manager; 
+update p18_practice.products set list_price = 50000 where product_id = 101; 
+rollback;
+```
+![](screen/11.png)
+![](screen/12.png)
+
+### 3.3. Отзыв права (7 б.)
+```sql
+revoke update on p18_practice.orders from p18_manager;
+select
+	has_table_privilege('p18_manager', 'p18_practice.orders', 'SELECT') AS can_read,
+	has_table_privilege('p18_manager', 'p18_practice.orders', 'INSERT') AS can_insert, 
+    has_table_privilege('p18_manager', 'p18_practice.orders', 'UPDATE') AS can_update, 
+    has_table_privilege('p18_manager', 'p18_practice.orders', 'DELETE') AS can_delete; 
+```
+![](screen/13.png)
+
+---
+|Роль и объект | SELECT | INSERT | UPDATE | DELETE |
+|---|---|---|---|---|
+|Аналитик / orders|да|нет|нет|нет|
+|Менеджер / orders (до REVOKE)|да|да|да|нет|
+|Менеджер / products|да|нет|нет|нет|
+|Менеджер / orders (после REVOKE)|да|да|нет|нет|
+
+1. почему COUNT(*) и COUNT(столбец) могут давать разные результаты?
+ Потому что count(*) считает все строки в выборке, даже там где есть NULL. COUNT(столбец) считает только строки 
+2. Почему сумма выручки считается по sale_price?
+ Цена товара в катологе может менятся, например, из-за скидок или переоценки и тд.. А sale_price в order_items хранит фактическую цену, по которой товар ушел в конкретном заказе
+3. Как USAGE на схему связано с SELECT на таблицу?
+ SELECT открывает доступ к чтению данных таблицы, но СУБД допустит к объектам схемы только тех у кого есть роль, а у роли права на эту схему. Без USAGE запрос завершится ошибкой доступа к схеме, даже если SELECT на таблицу выдан
