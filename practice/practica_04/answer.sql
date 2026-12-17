@@ -98,24 +98,6 @@ group by c.course_id, c.title
 having count(e.enrollment_id) >= 2
 order by c.course_id;
 
--- #7
-create view student_active_totals as
-with active_sums as (
-    select student_id, sum(fee) as total_fee
-    from enrollments
-    where status = 'active'
-    group by student_id
-)
-select s.student_id, s.full_name, a.total_fee
-from students s
-inner join active_sums a on s.student_id = a.student_id;
-
-select * from student_active_totals order by student_id;
-
-select student_id, full_name, total_fee
-from student_active_totals
-where total_fee > (select avg(total_fee) from student_active_totals)
-order by total_fee desc, student_id asc;
 
 -- #8
 begin;
@@ -126,20 +108,3 @@ select enrollment_id, fee from enrollments where enrollment_id = 101;
 rollback;
 select enrollment_id, fee from enrollments where enrollment_id = 101;
 
--- #9
-begin;
-create role exam17_reader nologin;
-grant usage on schema exam17 to exam17_reader;
-grant select on table exam17.courses to exam17_reader;
-
-select
-    has_schema_privilege('exam17_reader', 'exam17', 'usage'),
-    has_table_privilege('exam17_reader', 'exam17.courses', 'select'),
-    has_table_privilege('exam17_reader', 'exam17.courses', 'update');
-
-revoke select on table exam17.courses from exam17_reader;
-
-select
-    has_table_privilege('exam17_reader', 'exam17.courses', 'select');
-
-rollback;
