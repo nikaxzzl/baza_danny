@@ -20,7 +20,31 @@ create table patient (
     constraint chk_patient_contact
         check (phone is not null or email is not null),
     constraint chk_patient_birth_date
-        check (birth_date = 0)
+        -- Исправление преподавателя (О.А. Миллер): дата рождения не может быть в будущем.
+        check (birth_date <= current_date)
+);
+
+-- Исправление преподавателя (О.А. Миллер): восстановлены две сущности
+-- из отчёта этапа 2, необходимые для внешних ключей и загрузки data.sql.
+-- врачи клиники: поля соответствуют модели и тестовым данным.
+create table doctor (
+    doctor_id integer generated always as identity primary key,
+    full_name varchar(150) not null,
+    specialty varchar(100) not null,
+    cabinet varchar(20) not null,
+    rating numeric(3,2) not null,
+    constraint chk_doctor_rating check (rating between 0 and 5)
+);
+
+-- каталог услуг: длительность задаётся в минутах, стоимость — в денежных единицах.
+create table service (
+    service_id integer generated always as identity primary key,
+    name varchar(150) not null,
+    duration integer not null,
+    price numeric(12,2) not null,
+    specialty varchar(100) not null,
+    constraint chk_service_duration check (duration > 0),
+    constraint chk_service_price check (price >= 0)
 );
 
 -- расписание врачей: временные слоты в рамках рабочих часов клиники.
