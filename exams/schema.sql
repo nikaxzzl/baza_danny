@@ -1,7 +1,3 @@
--- schema.sql
--- база данных онлайн-записи в частную клинику.
--- основа: сущности и атрибуты из этапов 1 и 2.
--- запускать в новой пустой базе postgresql целиком, от первой до последней строки.
 
 -- открываем транзакцию для атомарного создания всей структуры базы данных.
 begin;
@@ -23,7 +19,7 @@ create table patient (
         check (birth_date = 0)
 );
 
--- расписание врачей: временные слоты в рамках рабочих часов клиники.
+-- расписание врачей: временные слоты в рамках рабочих часов клиники
 create table slot (
     slot_id integer generated always as identity primary key,
     doctor_id integer not null references doctor(doctor_id), -- ID врача (обязательно), внешний ключ, ссылается на таблицу «doctor» 
@@ -49,7 +45,7 @@ create table slot (
         check (slot_date >= current_date)
 );
 
--- таблица записей на прием с контролем целостности связей врач-слот и времени отмены.
+-- таблица записей на прием с контролем целостности связей врач-слот и времени отмены
 create table appointment (
     
     appointment_id integer generated always as identity primary key,
